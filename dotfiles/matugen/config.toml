@@ -1,0 +1,30 @@
+# Recolors the desktop from the wallpaper.
+# Run by ~/.config/hypr/scripts/wallpaper.sh, so you normally never call it yourself.
+
+[templates.hyprland]
+input_path = "./templates/hyprland.lua"
+output_path = "~/.config/hypr/colors.lua"
+post_hook = "hyprctl reload >/dev/null 2>&1 &"
+
+[templates.hyprlock]
+input_path = "./templates/hyprlock.conf"
+output_path = "~/.config/hypr/colors-hyprlock.conf"
+
+[templates.waybar]
+input_path = "./templates/waybar.css"
+output_path = "~/.config/waybar/colors.css"
+post_hook = "pkill -SIGUSR2 waybar &"
+
+[templates.swaync]
+input_path = "./templates/swaync.css"
+output_path = "~/.config/swaync/colors.css"
+post_hook = "swaync-client -rs >/dev/null 2>&1 &"
+
+[templates.rofi]
+input_path = "./templates/rofi.rasi"
+output_path = "~/.config/rofi/colors.rasi"
+
+[templates.kitty]
+input_path = "./templates/kitty.conf"
+output_path = "~/.config/kitty/colors.conf"
+post_hook = "pkill -SIGUSR1 kitty &"

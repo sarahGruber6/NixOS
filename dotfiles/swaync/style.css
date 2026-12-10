@@ -1,0 +1,96 @@
+/* Sidebar look. Colors come from colors.css (generated from the wallpaper). */
+@import "colors.css";
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+}
+
+.control-center {
+  background: var(--cc-bg);
+  border: 1px solid var(--noti-border-color);
+  border-radius: 18px;
+  padding: 6px;
+}
+
+.widget-label.header > label {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--accent);
+  margin: 8px 12px;
+}
+
+.widget-buttons-grid {
+  background: var(--chip);
+  border-radius: 14px;
+  margin: 6px 8px;
+  padding: 6px;
+}
+
+.widget-buttons-grid flowboxchild > button {
+  background: var(--noti-bg-darker);
+  color: var(--text-color);
+  border: none;
+  border-radius: 12px;
+  min-height: 48px;
+  font-size: 1.3rem;
+}
+
+.widget-buttons-grid flowboxchild > button:hover {
+  background: var(--noti-bg-hover);
+}
+
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.widget-volume,
+.widget-backlight {
+  background: var(--chip);
+  border-radius: 14px;
+  margin: 4px 8px;
+  padding: 6px 12px;
+}
+
+.widget-volume label,
+.widget-backlight label {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.widget-volume highlight,
+.widget-backlight highlight {
+  background: var(--accent);
+  border-radius: 99px;
+}
+
+.widget-mpris {
+  margin: 4px 8px;
+}
+
+.widget-title > label {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.widget-title > button {
+  background: var(--chip);
+  color: var(--text-color);
+  border: none;
+}
+
+.widget-dnd switch:checked {
+  background: var(--accent);
+}
+
+.notification {
+  border-radius: 12px;
+}
+
+.notification .summary {
+  font-weight: bold;
+}
+
+.notification .body {
+  color: var(--muted);
+}

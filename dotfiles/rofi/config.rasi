@@ -1,0 +1,75 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    display-drun: "";
+    display-run: "";
+    display-window: "";
+    drun-display-format: "{name}";
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+@import "colors.rasi"
+
+* {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 560px;
+    background-color: @bg-glass;
+    border: 1px;
+    border-color: @border-col;
+    border-radius: 16px;
+    padding: 14px;
+}
+
+mainbox {
+    spacing: 12px;
+    children: [ "inputbar", "listview" ];
+}
+
+inputbar {
+    background-color: @bg-item;
+    border-radius: 10px;
+    padding: 10px 14px;
+    spacing: 10px;
+    children: [ "prompt", "entry" ];
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "Search...";
+    placeholder-color: @fg-muted;
+}
+
+listview {
+    lines: 7;
+    columns: 1;
+    spacing: 4px;
+    scrollbar: false;
+}
+
+element {
+    padding: 8px 12px;
+    border-radius: 10px;
+    spacing: 12px;
+}
+
+element selected {
+    background-color: @accent;
+    text-color: @on-accent;
+}
+
+element-icon {
+    size: 1.6em;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
+}

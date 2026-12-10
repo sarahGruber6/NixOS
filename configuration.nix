@@ -1,22 +1,22 @@
 { pkgs, ... }:
 
 {
-  # dual boot
+  # --- Boot (dual boot with Windows) ---
   boot.loader.systemd-boot.enable = true;
-  boot.loader.systemd-boot.configurationLimit = 5;  # Dell's EFI partition is small
+  boot.loader.systemd-boot.configurationLimit = 2;  # Dell's EFI partition is small
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 5;                          # time to pick Windows
   time.hardwareClockInLocalTime = true;             # keep Windows' clock correct
 
-  # basic stuff
+  # --- Basics ---
   networking.hostName = "xps";
   networking.networkmanager.enable = true;
   time.timeZone = "America/Chicago";
   i18n.defaultLocale = "en_US.UTF-8";
 
-  # desktop stuff in hyprland.nix
+  # Desktop lives in hyprland.nix
 
-  # hardware
+  # --- Laptop hardware ---
   nixpkgs.config.allowUnfree = true;   # needed for the NVIDIA driver
   hardware.nvidia.open = true;         # RTX 30-series supports the open kernel module
   hardware.bluetooth.enable = true;
@@ -27,7 +27,7 @@
     pulse.enable = true;
   };
 
-  # me
+  # --- You ---
   users.users.sarah = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" ];

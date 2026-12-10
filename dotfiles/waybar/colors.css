@@ -1,0 +1,16 @@
+/* Default colors (replaced by matugen when you pick a wallpaper). Don't edit; it gets overwritten. */
+@define-color surface #14120f;
+@define-color surface_container #201d19;
+@define-color surface_container_high #2b2823;
+@define-color surface_container_highest #36322c;
+@define-color on_surface #e9e1d8;
+@define-color on_surface_variant #cfc5b9;
+@define-color outline #988f84;
+@define-color outline_variant #4c463e;
+@define-color primary #e2c08d;
+@define-color on_primary #402d05;
+@define-color primary_container #5a4319;
+@define-color on_primary_container #ffdeac;
+@define-color secondary #d6c4a8;
+@define-color tertiary #b3cfa9;
+@define-color error #ffb4ab;

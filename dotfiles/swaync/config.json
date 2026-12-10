@@ -1,0 +1,108 @@
+{
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+  "layer-shell-cover-screen": true,
+  "cssPriority": "user",
+  "control-center-margin-top": 8,
+  "control-center-margin-bottom": 8,
+  "control-center-margin-right": 8,
+  "control-center-margin-left": 0,
+  "control-center-width": 420,
+  "fit-to-screen": true,
+  "notification-window-width": 380,
+  "timeout": 8,
+  "timeout-low": 4,
+  "timeout-critical": 0,
+  "relative-timestamps": true,
+  "notification-grouping": true,
+  "keyboard-shortcuts": true,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "transition-time": 200,
+  "text-empty": "All caught up",
+
+  "widgets": [
+    "label#header",
+    "buttons-grid",
+    "volume",
+    "backlight",
+    "mpris",
+    "title",
+    "dnd",
+    "notifications"
+  ],
+
+  "widget-config": {
+    "label#header": {
+      "text": "   sarah@xps",
+      "max-lines": 1
+    },
+    "buttons-grid": {
+      "buttons-per-row": 4,
+      "actions": [
+        {
+          "label": "",
+          "type": "toggle",
+          "command": "sh -c '[ \"$SWAYNC_TOGGLE_STATE\" = true ] && nmcli radio wifi on || nmcli radio wifi off'",
+          "update-command": "sh -c '[ \"$(nmcli radio wifi)\" = enabled ] && echo true || echo false'"
+        },
+        {
+          "label": "",
+          "type": "toggle",
+          "command": "sh -c '[ \"$SWAYNC_TOGGLE_STATE\" = true ] && bluetoothctl power on || bluetoothctl power off'",
+          "update-command": "sh -c 'bluetoothctl show | grep -q \"Powered: yes\" && echo true || echo false'"
+        },
+        {
+          "label": "",
+          "command": "sh -c 'swaync-client -cp; sleep 0.4; hyprshot -m region'"
+        },
+        {
+          "label": "",
+          "command": "sh -c 'swaync-client -cp; ~/.config/hypr/scripts/wallpaper.sh'"
+        },
+        {
+          "label": "",
+          "command": "sh -c 'swaync-client -cp; sleep 0.3; hyprpicker -a'"
+        },
+        {
+          "label": "",
+          "command": "sh -c 'swaync-client -cp; mission-center'"
+        },
+        {
+          "label": "",
+          "command": "sh -c 'swaync-client -cp; pidof hyprlock || hyprlock'"
+        },
+        {
+          "label": "",
+          "command": "sh -c 'swaync-client -cp; ~/.config/hypr/scripts/powermenu.sh'"
+        }
+      ]
+    },
+    "volume": {
+      "label": "",
+      "show-per-app": true
+    },
+    "backlight": {
+      "label": "",
+      "device": "intel_backlight"
+    },
+    "mpris": {
+      "autohide": true,
+      "show-album-art": "always"
+    },
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear"
+    },
+    "dnd": {
+      "text": "Do not disturb"
+    },
+    "notifications": {
+      "vexpand": true
+    }
+  }
+}

@@ -1,59 +1,69 @@
 { pkgs, ... }:
 
 {
-  # hyprland & login
+  # --- Hyprland + login screen ---
   programs.hyprland.enable = true;
-  programs.hyprlock.enable = true;   
-  services.hypridle.enable = true;   
+  programs.hyprlock.enable = true;   # lock screen
+  services.hypridle.enable = true;   # lock/sleep when idle
 
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.wayland.enable = true;
 
-  #fFile pickers, screen sharing, etc
+  # File pickers, screen sharing, etc.
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
-  # GNOME stuff kinda
-  services.gnome.gnome-keyring.enable = true;  # passwords
-  services.gvfs.enable = true;                 # trash, phones, network drives
-  services.udisks2.enable = true;              # USB mounting
+  # Things GNOME normally sets up behind the scenes
+  services.gnome.gnome-keyring.enable = true;  # saved passwords/secrets
+  services.gvfs.enable = true;                 # trash, phones, network drives in Files
+  services.udisks2.enable = true;              # USB drive mounting
   programs.dconf.enable = true;                # GTK app settings
-  environment.sessionVariables.NIXOS_OZONE_WL = "1";  # for electron apps (obsidian), run native Wayland
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";  # Electron apps (Obsidian) run native Wayland
 
   environment.systemPackages = with pkgs; [
-    # desktop stuff
-    waybar              # duh
-    fuzzel              # app launcher
-    mako                # notifications
-    hyprpaper           # duh
-    hyprpolkitagent     # password prompt
-    networkmanagerapplet # duh
-    blueman             # bluetooth
-    pavucontrol         # audio settings
-    brightnessctl      
+    # Desktop pieces (configs live in ./dotfiles)
+    waybar                  # top bar
+    rofi                    # launcher, wallpaper picker, power menu
+    swaynotificationcenter  # notifications + right sidebar
+    awww                    # wallpaper with transitions
+    matugen                 # colors from the wallpaper
+    hyprpolkitagent         # password prompts for admin actions
+    hyprpicker              # color picker
+    networkmanagerapplet
+    blueman                 # bluetooth
+    pavucontrol             # audio settings
+    brightnessctl
     playerctl
-    hyprshot           
+    hyprshot                # screenshots
     wl-clipboard
-    cliphist            
+    cliphist                # clipboard history
+    libnotify               # notify-send
+    glib                    # gsettings (used by install.sh)
 
-    # gnome apps kinda
-    kitty               # terminal
-    nautilus            # files
+    # Look
+    adw-gtk3                # GTK3 apps match GTK4 ones
+    papirus-icon-theme
+    bibata-cursors
+
+    # GNOME-style apps
+    kitty                   # terminal
+    nautilus                # files
     gnome-text-editor
     gnome-calculator
-    loupe               # image viewer
-    papers              # PDF viewer
-    file-roller         # archives
-    mission-center      # system monitor
+    loupe                   # image viewer
+    papers                  # PDF viewer
+    file-roller             # archives
+    mission-center          # system monitor
     gnome-disk-utility
 
-    # programs
+    # Added later
     firefox
     obsidian
+    vscode
   ];
 
   fonts.packages = with pkgs; [
     noto-fonts
     noto-fonts-color-emoji
-    nerd-fonts.jetbrains-mono   # icons for waybar
+    nerd-fonts.jetbrains-mono   # main UI font + icons
   ];
 }

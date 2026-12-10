@@ -1,0 +1,20 @@
+/* Default colors (replaced by matugen when you pick a wallpaper). Don't edit; it gets overwritten. */
+:root {
+  --cc-bg: rgba(20, 18, 15, 0.55);
+  --noti-border-color: rgba(76, 70, 62, 0.8);
+  --noti-bg: 43, 40, 35;
+  --noti-bg-alpha: 0.75;
+  --noti-bg-darker: #201d19;
+  --noti-bg-hover: #36322c;
+  --noti-bg-focus: rgba(54, 50, 44, 0.6);
+  --noti-close-bg: #36322c;
+  --noti-close-bg-hover: #5a4319;
+  --text-color: #e9e1d8;
+  --text-color-disabled: #988f84;
+  --bg-selected: #e2c08d;
+
+  --accent: #e2c08d;
+  --on-accent: #402d05;
+  --muted: #cfc5b9;
+  --chip: rgba(54, 50, 44, 0.7);
+}

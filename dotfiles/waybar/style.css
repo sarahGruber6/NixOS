@@ -1,0 +1,106 @@
+@import "colors.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: bold;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+/* The bar itself is see-through; each group is a frosted "pill" */
+window#waybar {
+    background: transparent;
+    color: @on_surface;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: alpha(@surface, 0.55);
+    border: 1px solid alpha(@outline_variant, 0.8);
+    border-radius: 14px;
+    padding: 0 6px;
+}
+
+#custom-launcher,
+#workspaces,
+#window,
+#clock,
+#tray,
+#system,
+#battery,
+#custom-notification,
+#custom-power {
+    padding: 0 10px;
+    margin: 4px 0;
+}
+
+#custom-launcher {
+    color: @primary;
+    font-size: 17px;
+}
+
+#workspaces button {
+    color: @on_surface_variant;
+    padding: 0 6px;
+    margin: 0 2px;
+    border-radius: 8px;
+    background: transparent;
+}
+
+#workspaces button.active {
+    color: @on_primary;
+    background: @primary;
+}
+
+#workspaces button.empty {
+    color: alpha(@on_surface_variant, 0.4);
+}
+
+#workspaces button:hover {
+    background: alpha(@surface_container_highest, 0.8);
+}
+
+#window {
+    color: @on_surface_variant;
+}
+
+#clock {
+    color: @primary;
+}
+
+#pulseaudio,
+#backlight,
+#network,
+#bluetooth {
+    padding: 0 7px;
+}
+
+#battery.charging {
+    color: @tertiary;
+}
+
+#battery.warning:not(.charging) {
+    color: @secondary;
+}
+
+#battery.critical:not(.charging) {
+    color: @error;
+}
+
+#custom-notification {
+    color: @primary;
+}
+
+#custom-power {
+    color: @error;
+}
+
+tooltip {
+    background: alpha(@surface_container, 0.95);
+    border: 1px solid @outline_variant;
+    border-radius: 10px;
+    color: @on_surface;
+}

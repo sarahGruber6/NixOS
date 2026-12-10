@@ -1,0 +1,10 @@
+/* Default colors (replaced by matugen when you pick a wallpaper). Don't edit; it gets overwritten. */
+* {
+    bg-glass:   #14120fb3;
+    bg-item:    #2b282399;
+    fg:         #e9e1d8;
+    fg-muted:   #cfc5b9;
+    accent:     #e2c08d;
+    on-accent:  #402d05;
+    border-col: #4c463e;
+}

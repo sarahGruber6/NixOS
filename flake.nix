@@ -1,5 +1,5 @@
 {
-  description = "bingus_laptop";
+  description = "Sarah's XPS 15 9520";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
@@ -10,10 +10,10 @@
     nixosConfigurations.xps = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
-        # i dont think i have NVIDIA gpu? use nixos-hardware.nixosModules.dell-xps-15-9520-nvidia if i do
-        # nixos-hardware.nixosModules.dell-xps-15-9520-nvidia
-        nixos-hardware.nixosModules.dell-xps-15-9520
-        ./hardware-configuration.nix  # auto gen'd (theoretically)
+        # Intel + NVIDIA (PRIME offload, bus IDs already set).
+        # No NVIDIA GPU? Use nixos-hardware.nixosModules.dell-xps-15-9520 instead.
+        nixos-hardware.nixosModules.dell-xps-15-9520-nvidia
+        ./hardware-configuration.nix   # generated on the laptop, don't write by hand
         ./configuration.nix
         ./hyprland.nix
       ];
